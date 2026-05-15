@@ -1,0 +1,9 @@
+<%= turbo_stream.append "articles" do %>
+  <%= render @articles %>
+<% end %>
+
+<%= turbo_stream.replace "pagination" do %>
+  <% if @pagy.next %>
+    <%= turbo_frame_tag "pagination", loading: :lazy, src: articles_path(page: @pagy.next, format: :turbo_stream) %>
+  <% end %>
+<% end %>
